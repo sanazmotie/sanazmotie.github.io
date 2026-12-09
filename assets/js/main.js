@@ -27,7 +27,7 @@
     ["cpu", S.projects.length, "Projects, from PCBs to robot learning"],
     ["trophy", S.awards.filter((a) => /^RoboCup/.test(a.org)).length, "Awards at RoboCup competitions"],
     ["users-group", S.committees.length, "Robotics competitions organized or judged"],
-    ["school", S.teaching.list.length + 1, "Teaching and lab roles"]
+    ["school", S.teaching.labs.length + S.teaching.assistant.length + S.teaching.other.length + 1, "Teaching and lab roles"]
   ];
   $("counters").innerHTML = counters.map(([i, n, l]) => `<div class="counter"><i class="ti ti-${i}" aria-hidden="true"></i><div><b>${n}</b><span>${esc(l)}</span></div></div>`).join("");
   $("skills").innerHTML = S.skills.map(([h, a]) => `<div class="skill"><h5>${esc(h)}</h5>${tags(a)}</div>`).join("");
@@ -65,7 +65,10 @@
   $("committees").innerHTML = S.committees.map((c) => `<article class="committee">${c.img ? photo(c.img, c.org) : `<div class="ph none"><i class="ti ti-users-group"></i></div>`}<div class="body"><h5>${esc(c.title)}</h5><p class="meta">${join(c.org, c.date)}</p>${c.desc ? `<p>${esc(c.desc)}</p>` : ""}</div></article>`).join("");
   const t = S.teaching.feature;
   $("teach-feature").innerHTML = `<article class="teach-feature">${photo(t.img, t.title)}<div><h4>${esc(t.title)}</h4><p class="meta">${join(t.org, t.date)}</p><p>Students designed and implemented:</p>${pts(t.points)}</div></article>`;
-  $("teach-list").innerHTML = S.teaching.list.map((e) => `<li><h5>${esc(e.title)}</h5><p>${join(e.org, e.date)}</p></li>`).join("");
+  const li = (e) => `<li><h5>${esc(e.title)}</h5><p>${join(e.org, e.date)}</p></li>`;
+  $("teach-labs").innerHTML = S.teaching.labs.map(li).join("");
+  $("teach-ta").innerHTML = S.teaching.assistant.map(li).join("");
+  $("teach-other").innerHTML = S.teaching.other.map(li).join("");
   const P = S.profile;
   $("contact-list").innerHTML = [
     `<a class="card link" href="mailto:${esc(P.email)}"><i class="ti ti-mail"></i><div><h5>Email</h5><p>${esc(P.email)}</p></div></a>`,

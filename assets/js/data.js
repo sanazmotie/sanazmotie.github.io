@@ -47,6 +47,10 @@ window.SITE = {
       desc: "Path planning, path following and obstacle avoidance on a real agricultural robot with ROS 2: robot localization and TF transforms, action servers, linear and angular velocity control, LiDAR data and costmaps.",
       tags: ["ROS 2", "LiDAR", "Path planning", "Costmaps"], cats: ["robotics"], featured: true,
       media: { img: "assets/img/berlin-bootcamp.jpg", pos: "50% 60%" } },
+    { title: "Two-wheeled robot with camera-based SLAM", date: "Sep 2024", context: "B.Sc. thesis, IUST · supervised by Dr. Saeed Ebadollahi",
+      desc: "Designed and built an ESP32 robot that maps unknown environments in real time with vision-based SLAM, detects AprilTags, and uses a PD controller for precise motion and positioning, with a web interface for remote control.",
+      tags: ["C++", "Python", "OpenCV", "SLAM", "ESP32"], cats: ["robotics", "embedded"], featured: true,
+      media: { img: "assets/img/thesis-defense.jpg" }, code: "https://github.com/sanazmotie/Hybrid-Robot-VSLAM-and-AprilTags" },
     { title: "Balance of a Unitree G1 humanoid in MuJoCo", date: "Nov 2026", context: "Humanoid Robotics course, Politecnico di Milano",
       desc: "Studied how humanoids keep balance and walk: ZMP, support polygons, the linear inverted pendulum and stability margins, simulated on a Unitree G1 in Python and MuJoCo.",
       tags: ["Python", "MuJoCo", "ZMP", "LIPM"], cats: ["robotics", "control"],
@@ -55,10 +59,6 @@ window.SITE = {
       desc: "Modeled the electrical and mechanical dynamics of a separately excited DC motor, designed PI controllers for armature current, excitation current and speed, and built the complete drive in MATLAB/Simulink.",
       tags: ["MATLAB", "Simulink", "PI control", "Electric drives"], cats: ["control"],
       media: { img: "assets/img/tram-drive.jpg" }, code: "https://github.com/sanazmotie/DC-Motor-Speed-Control-for-Tramway-Traction" },
-    { title: "Two-wheeled robot with camera-based SLAM", date: "Sep 2024", context: "B.Sc. thesis, IUST · supervised by Dr. Saeed Ebadollahi",
-      desc: "Designed and built an ESP32 robot that maps unknown environments in real time with vision-based SLAM, detects AprilTags, and uses a PD controller for precise motion and positioning, with a web interface for remote control.",
-      tags: ["C++", "Python", "OpenCV", "SLAM", "ESP32"], cats: ["robotics", "embedded"], featured: true,
-      media: { img: "assets/img/thesis-defense.jpg" }, code: "https://github.com/sanazmotie/Hybrid-Robot-VSLAM-and-AprilTags" },
     { title: "Indoor localization with machine learning on WiFi signals", date: "Spring 2024", context: "Course project",
       desc: "Fingerprint-based indoor positioning from WiFi signal strength, comparing SVM, decision tree, KNN and random forest.",
       tags: ["MATLAB", "SVM", "KNN", "Random forest"], cats: ["ml"], glyph: "wifi",
@@ -147,20 +147,24 @@ window.SITE = {
     { title: "Organization committee", org: "FIRA RoboWorld Cup at Techolympics", date: "Fall 2024", img: "assets/img/techolympics.jpg" },
     { title: "Technical committee", org: "Z-Tech 2024 AI and Robotics Innovation, FIRA RoboWorld Cup, Canada", date: "May 2024", img: "assets/img/ztech-group.jpg", desc: "Evaluated and scored teams and checked the technical quality of the event." },
     { title: "Technical committee, Mission Impossible league", org: "FIRA Cup 2023", date: "2023", img: "assets/img/fira-2023.jpg" },
-    { title: "Technical committee, Rescue and In-Situ leagues", org: "RoboCup IranOpen", date: "2021 – 2024", img: "assets/img/iranopen-2024.jpg", desc: "Rule development, scenario design and performance evaluation in line with RoboCup standards." },
-    { title: "Technical committee", org: "FIRA RoboWorld Cup, Iran regional chapter", date: "Nov 2023 – Aug 2025", desc: "Setup, troubleshooting and rules compliance across leagues." }
+    { title: "Technical committee, Rescue and In-Situ leagues", org: "RoboCup IranOpen", date: "2021 – 2024", img: "assets/img/iranopen-2024.jpg", desc: "Rule development, scenario design and performance evaluation in line with RoboCup standards." }
   ],
 
   teaching: {
     feature: { title: "Course instructor, Digital Control Lab", org: "Iran University of Science and Technology · with Arian Hajizadeh", date: "Fall 2024 and Spring 2025",
       points: ["Digital controllers on the Arduino Due", "Controllers in continuous and discrete time, including dead-beat control", "System identification"],
       img: "assets/img/digital-lab.jpg" },
-    list: [
-      { title: "Lab assistant, Linear Control Lab and Industrial Control Lab", org: "IUST", date: "2024" },
+    labs: [
+      { title: "Lab assistant, Linear Control Lab", org: "IUST", date: "2024" },
+      { title: "Lab assistant, Industrial Control Lab", org: "IUST", date: "2024" }
+    ],
+    assistant: [
       { title: "Teaching assistant, Linear Control", org: "IUST · Dr. Ebadollahi, Dr. Ganjefar", date: "Spring 2023, Spring 2024" },
       { title: "Teaching assistant, Linear Algebra", org: "IUST · Dr. Ebadollahi", date: "Fall 2023, Fall 2024" },
       { title: "Teaching assistant, Electrical Circuits II", org: "IUST · Dr. Darestani Farahani", date: "Spring and Fall 2024" },
-      { title: "Teaching assistant, Instrumentation", org: "IUST", date: "Spring 2024" },
+      { title: "Teaching assistant, Instrumentation", org: "IUST", date: "Spring 2024" }
+    ],
+    other: [
       { title: "Robotics teacher", org: "Novin Zehn", date: "Summer 2024" },
       { title: "Python bootcamp instructor", org: "scikit-learn, Matplotlib, SymPy", date: "Spring 2024" }
     ]
