@@ -37,7 +37,7 @@
   let filter = "all";
   const projectCard = (p) => {
     let media;
-    if (p.media && p.media.video) media = `<div class="media"><video src="${esc(p.media.video)}#t=1" controls preload="metadata" playsinline></video></div>`;
+    if (p.media && p.media.video) media = `<div class="media"><video src="${esc(p.media.video)}${p.media.poster ? "" : "#t=1"}"${p.media.poster ? ` poster="${esc(p.media.poster)}"` : ""} controls preload="metadata" playsinline></video></div>`;
     else if (p.media && p.media.img) media = `<div class="media">${photo(p.media.img, p.title, p.media.pos)}</div>`;
     else media = `<div class="media glyph">${glyph(p.glyph)}</div>`;
     const links = [p.code ? `<a href="${esc(p.code)}"><i class="ti ti-brand-github"></i>Code</a>` : "", ...(p.links || []).map(([l, h]) => `<a href="${esc(h)}"><i class="ti ti-file-text"></i>${esc(l)}</a>`)].join("");

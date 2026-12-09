@@ -42,7 +42,7 @@ window.SITE = {
     { title: "Voice-controlled robot arm with imitation learning", date: "Nov 2026", context: "Mosaico Physical AI hackathon, Milan · with Ana Vuksanović and Gabriele Boscarini",
       desc: "Trained an SO-101 arm with LeRobot ACT to pack a figurine into a box and stack a cube tower. We cleaned the demonstrations, added recovery demos that start from a mistake, merged another team's data through Mosaico, and gave the robot an ElevenLabs voice agent that takes commands and checks with a camera whether it succeeded.",
       tags: ["Python", "LeRobot ACT", "Imitation learning", "ElevenLabs"], cats: ["robotics", "ml"], featured: true,
-      media: { img: "assets/img/robot-arm.jpg" }, code: "https://github.com/sanazmotie/voice-robot-arm-imitation-learning" },
+      media: { video: "assets/media/robot-arm.mp4", poster: "assets/img/robot-arm.jpg" }, code: "https://github.com/sanazmotie/voice-robot-arm-imitation-learning" },
     { title: "Field robotics on an agricultural robot", date: "Oct 2026", context: "ENHANCE Field Robotics Bootcamp, TU Berlin and ATB",
       desc: "Path planning, path following and obstacle avoidance on a real agricultural robot with ROS 2: robot localization and TF transforms, action servers, linear and angular velocity control, LiDAR data and costmaps.",
       tags: ["ROS 2", "LiDAR", "Path planning", "Costmaps"], cats: ["robotics"], featured: true,
