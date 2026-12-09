@@ -52,20 +52,20 @@
 
   // Resume
   const item = (e) => `<div class="item"><h5>${esc(e.title)}</h5>${e.date ? `<span class="date">${esc(e.date)}</span>` : ""}<p>${esc(e.org)}</p>${pts(e.points)}${e.img ? `<div class="item-photo">${photo(e.img, e.title)}</div>` : ""}</div>`;
-  $("education").innerHTML = S.education.map(item).join("");
   $("research").innerHTML = S.research.map(item).join("");
-  $("publications").innerHTML = S.publications.map((p) => `<div class="item"><h5><a href="${esc(p.link)}">${esc(p.title)}</a></h5><p>${esc(p.authors).replace("S. Motie", "<b>S. Motie</b>")}</p><p><i>${esc(p.venue)}</i></p></div>`).join("");
-  $("experience").innerHTML = S.experience.map(item).join("");
-  $("programs").innerHTML = S.programs.map(item).join("");
+  $("publication-list").innerHTML = S.publications.map((p) => `<div class="pub"><h5><a href="${esc(p.link)}">${esc(p.title)}</a></h5><p>${esc(p.authors).replace("S. Motie", "<b>S. Motie</b>")}</p><p><i>${esc(p.venue)}</i></p></div>`).join("");
+  $("experience-list").innerHTML = S.experience.map(item).join("");
 
   // Awards, certificates, teaching, contact
   const card = (e, icon, gold) => `<div class="card${gold ? " gold" : ""}"><i class="ti ti-${icon}" aria-hidden="true"></i><div><h5>${esc(e.title)}</h5><p>${join(e.org, e.date)}</p></div></div>`;
   $("award-list").innerHTML = S.awards.map((a) => card(a, a.icon, a.gold)).join("");
-  $("cert-list").innerHTML = S.certificates.map((c) => card(c, /TOEFL/.test(c.title) ? "language" : "certificate")).join("");
+  $("cert-list").innerHTML = S.certificates.map((c) => c.img
+    ? `<div class="card with-photo">${photo(c.img, c.title + ", " + c.org)}<div><h5>${esc(c.title)}</h5><p>${join(c.org, c.date)}</p></div></div>`
+    : card(c, /TOEFL/.test(c.title) ? "language" : "certificate")).join("");
   $("committees").innerHTML = S.committees.map((c) => `<article class="committee">${c.img ? photo(c.img, c.org) : `<div class="ph none"><i class="ti ti-users-group"></i></div>`}<div class="body"><h5>${esc(c.title)}</h5><p class="meta">${join(c.org, c.date)}</p>${c.desc ? `<p>${esc(c.desc)}</p>` : ""}</div></article>`).join("");
   const t = S.teaching.feature;
   $("teach-feature").innerHTML = `<article class="teach-feature">${photo(t.img, t.title)}<div><h4>${esc(t.title)}</h4><p class="meta">${join(t.org, t.date)}</p><p>Students designed and implemented:</p>${pts(t.points)}</div></article>`;
-  $("teach-list").innerHTML = S.teaching.list.map((e) => card(e, "school")).join("");
+  $("teach-list").innerHTML = S.teaching.list.map((e) => `<li><h5>${esc(e.title)}</h5><p>${join(e.org, e.date)}</p></li>`).join("");
   const P = S.profile;
   $("contact-list").innerHTML = [
     `<a class="card link" href="mailto:${esc(P.email)}"><i class="ti ti-mail"></i><div><h5>Email</h5><p>${esc(P.email)}</p></div></a>`,

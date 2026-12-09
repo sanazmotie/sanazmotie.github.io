@@ -12,7 +12,6 @@ window.SITE = {
     location: "Milan, Italy",
     avatar: "assets/img/avatar.jpg",
     hero: "assets/img/hero-polimi.jpg",
-    heroCaption: "First days at Politecnico di Milano, 2025",
     typed: ["robotics", "control systems", "robot learning", "SLAM and localization", "embedded systems"],
     about: [
       "I'm an M.Sc. student in Automation and Control Engineering at Politecnico di Milano, with a B.Sc. in Electrical Engineering from Iran University of Science and Technology.",
@@ -21,7 +20,7 @@ window.SITE = {
     ],
     facts: [
       ["Degree", "M.Sc. Automation and Control Engineering, Politecnico di Milano"],
-      ["Bachelor", "Electrical Engineering, IUST, top 4 student (GPA 3.72/4)"],
+      ["Bachelor", "Electrical Engineering, IUST, top 4 student"],
       ["City", "Milan, Italy"],
       ["Languages", "English (TOEFL 98), Persian"],
       ["Interests", "Robotics, autonomous systems, localization, image processing"],
@@ -100,12 +99,6 @@ window.SITE = {
       media: { video: "assets/media/maze-robot.mp4" }, links: [["Team description paper (PDF)", "assets/files/rescue-maze-tdp.pdf"]] }
   ],
 
-  education: [
-    { title: "M.Sc. Automation and Control Engineering", org: "Politecnico di Milano, Italy", date: "Sep 2025 – present" },
-    { title: "B.Sc. Electrical Engineering", org: "Iran University of Science and Technology, Tehran", date: "2020 – 2024",
-      points: ["Top 4 student, GPA 3.72/4", "Thesis: two-wheeled robot with camera-based SLAM"] }
-  ],
-
   research: [
     { title: "Research assistant, Control and Artificial Intelligence Lab", org: "Iran University of Science and Technology · Dr. Saeed Ebadollahi", date: "Feb 2023 – Jul 2025",
       points: ["SLAM and computer vision with OpenCV for real-time robotics", "Bluetooth Low Energy for real-time indoor localization", "Co-authored a survey on BLE indoor positioning"] }
@@ -123,11 +116,6 @@ window.SITE = {
     { title: "Intern, Shirvan Combined Cycle Power Plant", org: "Power plant and energy systems", date: "Summer 2023" }
   ],
 
-  programs: [
-    { title: "Reply Student Tech Clash 2026, AI on Campus", org: "Students from 10 European universities on AI in education", date: "Nov 2026", img: "assets/img/tech-clash.jpg" },
-    { title: "Women Mentoring Program", org: "Politecnico di Milano and Intesa Sanpaolo", date: "2025 – 2026" }
-  ],
-
   // Robotics awards, as on the original site
   awards: [
     { title: "1st place", org: "RoboCup Asia-Pacific 2018, Rescue Maze League", date: "Dec 2018", icon: "trophy", gold: true },
@@ -139,10 +127,17 @@ window.SITE = {
   ],
 
   certificates: [
-    { title: "TOEFL iBT 98", org: "Listening 30, reading 24, speaking 23, writing 21", date: "" },
-    { title: "Supervised Learning with scikit-learn", org: "DataCamp", date: "2024" },
-    { title: "Understanding Prompt Engineering", org: "DataCamp", date: "2024" },
-    { title: "AI Hackathon", org: "MTN Irancell", date: "2024" },
+    { title: "Field Robotics Bootcamp", org: "Technische Universität Berlin", date: "Oct 2026" },
+    { title: "Physical AI Hackathon, Physical Education Vol. 1", org: "Mosaico", date: "Nov 2026" },
+    { title: "Automotive Career Competition", org: "Politecnico di Milano", date: "Apr 2026" },
+    { title: "AI Career Competition", org: "Politecnico di Milano", date: "Apr 2026" },
+    { title: "TOEFL iBT 98", org: "Listening 30, reading 24, speaking 23, writing 21", date: "Jan 2025" },
+    { title: "Technical committee certificate", org: "Z-Tech 2024, FIRA RoboWorld Cup", date: "May 2024", img: "assets/img/ztech-certificate.jpg" },
+    { title: "Understanding Prompt Engineering", org: "DataCamp", date: "Sep 2024" },
+    { title: "Intermediate Python", org: "DataCamp", date: "Aug 2024" },
+    { title: "Supervised Learning with scikit-learn", org: "DataCamp", date: "Aug 2024" },
+    { title: "AI Hackathon", org: "MTN Irancell", date: "Dec 2023" },
+    { title: "Best video presentation of summer internship", org: "Iran University of Science and Technology", date: "Sep 2023" },
     { title: "MATLAB", org: "University of Tehran", date: "2021" }
   ],
 
@@ -150,9 +145,10 @@ window.SITE = {
     { title: "Co-chair, technical committee", org: "FIRA RoboWorld Cup 2025, Tehran", date: "Spring 2025", img: "assets/img/fira-2025.jpg" },
     { title: "Organizing committee and HuroCup co-chair", org: "FIRA Eurasia Open 2024, Van, Turkey", date: "Nov 2024", img: "assets/img/fira-eurasia.jpg" },
     { title: "Organization committee", org: "FIRA RoboWorld Cup at Techolympics", date: "Fall 2024", img: "assets/img/techolympics.jpg" },
-    { title: "Technical committee", org: "Z-Tech 2024 AI and Robotics Innovation, FIRA RoboWorld Cup, Canada", date: "May 2024", img: "assets/img/ztech-certificate.jpg", desc: "Evaluated and scored teams and checked the technical quality of the event." },
-    { title: "Technical committee", org: "FIRA RoboWorld Cup, Iran regional chapter", date: "Nov 2023 – Aug 2025", desc: "Setup, troubleshooting and rules compliance across leagues." },
-    { title: "Technical committee, Rescue and In-Situ leagues", org: "Iran National RoboCup (IranOpen)", date: "2021 – 2024", desc: "Rule development, scenario design and performance evaluation in line with RoboCup standards." }
+    { title: "Technical committee", org: "Z-Tech 2024 AI and Robotics Innovation, FIRA RoboWorld Cup, Canada", date: "May 2024", img: "assets/img/ztech-group.jpg", desc: "Evaluated and scored teams and checked the technical quality of the event." },
+    { title: "Technical committee, Mission Impossible league", org: "FIRA Cup 2023", date: "2023", img: "assets/img/fira-2023.jpg" },
+    { title: "Technical committee, Rescue and In-Situ leagues", org: "RoboCup IranOpen", date: "2021 – 2024", img: "assets/img/iranopen-2024.jpg", desc: "Rule development, scenario design and performance evaluation in line with RoboCup standards." },
+    { title: "Technical committee", org: "FIRA RoboWorld Cup, Iran regional chapter", date: "Nov 2023 – Aug 2025", desc: "Setup, troubleshooting and rules compliance across leagues." }
   ],
 
   teaching: {
