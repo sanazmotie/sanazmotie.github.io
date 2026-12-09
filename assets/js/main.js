@@ -47,7 +47,7 @@
     $("project-grid").innerHTML = S.projects.filter((p) => filter === "all" || p.cats.includes(filter)).map(projectCard).join("");
     $("filters").innerHTML = Object.entries(CATS).map(([k, l]) => `<button data-f="${k}" aria-pressed="${filter === k}">${l}</button>`).join("");
   };
-  $("filters").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { filter = b.dataset.f; renderProjects(); } });
+  $("filters").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { filter = b.dataset.f; renderProjects(); reveal(); } });
   renderProjects();
 
   // Resume
@@ -77,6 +77,32 @@
     `<div class="card"><i class="ti ti-map-pin"></i><div><h5>Location</h5><p>${esc(P.location)}</p></div></div>`
   ].join("");
   $("year").textContent = new Date().getFullYear();
+
+  // Fade things in as they scroll into view
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const REVEAL = ".hero-text > *, .title, .lead, .sub, .about-grid > *, .counter, .skill, .filters, .project, .item, .pub, .card, .committee, .teach-feature, .plain-list li";
+  const shown = new IntersectionObserver((es) => es.forEach((x) => {
+    if (!x.isIntersecting) return;
+    const el = x.target;
+    el.classList.add("in");
+    shown.unobserve(el);
+    // drop the helper classes after the fade so hover effects work normally
+    setTimeout(() => { el.classList.remove("reveal", "in"); el.style.transitionDelay = ""; }, 900 + (parseFloat(el.style.transitionDelay) || 0) * 1000);
+  }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  function reveal() {
+    if (calm || !("IntersectionObserver" in window)) return;
+    document.querySelectorAll(REVEAL).forEach((el) => {
+      if (el.dataset.rv) return;
+      el.dataset.rv = 1;
+      el.classList.add("reveal");
+      // cards in the same row appear one after another
+      const sibs = [...el.parentElement.children].filter((c) => c.matches(REVEAL));
+      const i = sibs.indexOf(el) % 3;
+      if (i) el.style.transitionDelay = (i * 0.1) + "s";
+      shown.observe(el);
+    });
+  }
+  reveal();
 
   // Lightbox
   const lb = $("lightbox");

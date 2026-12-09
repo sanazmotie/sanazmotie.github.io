@@ -215,3 +215,8 @@ dialog#lightbox::backdrop { background: rgba(5, 10, 18, .85); }
   .counter b { font-size: 32px; }
   .title { font-size: 28px; }
 }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.reveal.in { opacity: 1; transform: none; }
+.hero-text > .reveal { transform: translateY(16px); }
