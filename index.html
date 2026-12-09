@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanaz Motie · Robotics and Control</title>
+  <meta name="description" content="Sanaz Motie, M.Sc. student in Automation and Control Engineering at Politecnico di Milano. Projects in robotics, control, SLAM, embedded systems and robot learning.">
+  <meta property="og:title" content="Sanaz Motie · Robotics and Control">
+  <meta property="og:description" content="Projects, research, teaching and robotics competitions.">
+  <meta property="og:image" content="assets/img/hero-polimi.jpg">
+  <link rel="icon" href="assets/img/avatar.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><i class="ti ti-menu-2"></i></button>
+
+  <aside class="side" id="side">
+    <img class="avatar" src="assets/img/avatar.jpg" alt="Sanaz Motie">
+    <h1 class="side-name">Sanaz Motie</h1>
+    <div class="social">
+      <a href="https://github.com/sanazmotie" aria-label="GitHub"><i class="ti ti-brand-github"></i></a>
+      <a href="https://www.linkedin.com/in/sanaz-motie/" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
+      <a href="mailto:sanaz.motie@mail.polimi.it" aria-label="Email"><i class="ti ti-mail"></i></a>
+    </div>
+    <nav class="nav" aria-label="Sections">
+      <a href="#home"><i class="ti ti-home"></i>Home</a>
+      <a href="#about"><i class="ti ti-user"></i>About</a>
+      <a href="#projects"><i class="ti ti-cpu"></i>Projects</a>
+      <a href="#resume"><i class="ti ti-file-text"></i>Resume</a>
+      <a href="#awards"><i class="ti ti-trophy"></i>Awards</a>
+      <a href="#competitions"><i class="ti ti-users-group"></i>Competitions</a>
+      <a href="#teaching"><i class="ti ti-school"></i>Teaching</a>
+      <a href="#contact"><i class="ti ti-mail"></i>Contact</a>
+    </nav>
+    <p class="side-foot">Control · robotics · robot learning</p>
+  </aside>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <h2>Sanaz Motie</h2>
+        <p class="hero-line">I work on <span class="typed" id="typed">robotics</span></p>
+        <p class="hero-sub">M.Sc. student in Automation and Control Engineering at Politecnico di Milano</p>
+        <div class="hero-cta">
+          <a class="btn" href="#projects">See my projects</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/img/hero-polimi.jpg" alt="Sanaz in front of the main building of Politecnico di Milano">
+        <figcaption>First days at Politecnico di Milano, 2025</figcaption>
+      </figure>
+    </section>
+
+    <section id="about" class="band">
+      <div class="wrap">
+        <h3 class="title">About</h3>
+        <div class="about-grid">
+          <div id="about-text"></div>
+          <ul class="facts-list" id="facts-list"></ul>
+        </div>
+        <div class="counters" id="counters"></div>
+        <h4 class="sub">Skills</h4>
+        <div class="skills" id="skills"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="band alt">
+      <div class="wrap">
+        <h3 class="title">Projects</h3>
+        <p class="lead">Things I've designed, built and tested. Code is on GitHub where it's public.</p>
+        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+        <div class="projects" id="project-grid"></div>
+      </div>
+    </section>
+
+    <section id="resume" class="band">
+      <div class="wrap">
+        <h3 class="title">Resume</h3>
+        <div class="resume">
+          <div>
+            <h4 class="sub">Education</h4><div id="education"></div>
+            <h4 class="sub">Research</h4><div id="research"></div>
+            <h4 class="sub">Publications</h4><div id="publications"></div>
+          </div>
+          <div>
+            <h4 class="sub">Experience</h4><div id="experience"></div>
+            <h4 class="sub">Programs and events</h4><div id="programs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards" class="band alt">
+      <div class="wrap">
+        <h3 class="title">Awards</h3>
+        <div class="cards" id="award-list"></div>
+        <h4 class="sub">Certificates</h4>
+        <div class="cards" id="cert-list"></div>
+      </div>
+    </section>
+
+    <section id="competitions" class="band">
+      <div class="wrap">
+        <h3 class="title">Robotics competitions</h3>
+        <p class="lead">Since 2021 I've helped run robotics competitions: writing rules, designing scenarios and judging teams.</p>
+        <div class="committees" id="committees"></div>
+      </div>
+    </section>
+
+    <section id="teaching" class="band alt">
+      <div class="wrap">
+        <h3 class="title">Teaching</h3>
+        <div id="teach-feature"></div>
+        <div class="cards" id="teach-list"></div>
+      </div>
+    </section>
+
+    <section id="contact" class="band">
+      <div class="wrap">
+        <h3 class="title">Contact</h3>
+        <p class="lead">I'm happy to talk about robotics, control, research positions and internships.</p>
+        <div class="cards" id="contact-list"></div>
+      </div>
+    </section>
+
+    <footer class="foot">© <span id="year"></span> Sanaz Motie</footer>
+  </main>
+
+  <dialog id="lightbox" aria-label="Photo">
+    <button class="lb-close" aria-label="Close"><i class="ti ti-x"></i></button>
+    <img alt="">
+    <p class="lb-cap"></p>
+  </dialog>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
