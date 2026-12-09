@@ -81,14 +81,19 @@
   // Fade things in as they scroll into view
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const REVEAL = ".hero-text > *, .title, .lead, .sub, .about-grid > *, .counter, .skill, .filters, .project, .item, .pub, .card, .committee, .teach-feature, .plain-list li";
+  // Plays every time an element enters the screen, and resets when it leaves
   const shown = new IntersectionObserver((es) => es.forEach((x) => {
-    if (!x.isIntersecting) return;
     const el = x.target;
-    el.classList.add("in");
-    shown.unobserve(el);
-    // drop the helper classes after the fade so hover effects work normally
-    setTimeout(() => { el.classList.remove("reveal", "in"); el.style.transitionDelay = ""; }, 900 + (parseFloat(el.style.transitionDelay) || 0) * 1000);
-  }), { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    clearTimeout(el._rv);
+    if (x.isIntersecting) {
+      el.classList.add("in");
+      // after the fade, drop the stagger delay so hover effects react at once
+      el._rv = setTimeout(() => { el.style.transitionDelay = ""; }, 900 + (parseFloat(el.dataset.d) || 0) * 1000);
+    } else {
+      el.classList.remove("in");
+      el.style.transitionDelay = el.dataset.d ? el.dataset.d + "s" : "";
+    }
+  }), { rootMargin: "0px 0px -8% 0px" });
   function reveal() {
     if (calm || !("IntersectionObserver" in window)) return;
     document.querySelectorAll(REVEAL).forEach((el) => {
@@ -98,7 +103,7 @@
       // cards in the same row appear one after another
       const sibs = [...el.parentElement.children].filter((c) => c.matches(REVEAL));
       const i = sibs.indexOf(el) % 3;
-      if (i) el.style.transitionDelay = (i * 0.1) + "s";
+      if (i) { el.dataset.d = i * 0.1; el.style.transitionDelay = el.dataset.d + "s"; }
       shown.observe(el);
     });
   }
