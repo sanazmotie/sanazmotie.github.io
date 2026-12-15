@@ -140,10 +140,10 @@ home = f'''
 </div></section>
 
 <section class="sec dark"><div class="w split">
- <div class="reveal"><p class="sub">Now</p><h2>Electronics and control for a Shell Eco-marathon car</h2>
-  <p class="lead" style="margin-top:18px">Since September 2025 I'm in the Electronics and Control Department of Team Green Mecc at Politecnico di Milano, working on real-time control and C++ for the team's battery-electric Urban Concept car.</p>
-  <div class="btns" style="margin-top:24px"><a class="btn solid" href="{{P}}experience.html">My experience {ARROW}</a></div></div>
- <div class="grid" style="grid-template-columns:minmax(0,1fr)">{''.join(f'<div class="card reveal" data-d="{i*80}"><div class="body"><h3 style="font-size:clamp(24px,2.6vw,32px);font-weight:800">{a}</h3><p>{b}</p></div></div>' for i,(a,b) in enumerate([('3rd overall','Urban Concept Battery Electric, Shell Eco-marathon Europe 2026'),('2nd','Off-Track Innovation Award, Shell Eco-marathon Europe 2026'),('Qatar 2027','The only Europe-Africa team qualified for the world final')]))}</div>
+ <div class="reveal"><p class="sub">Now</p><h2>M.Sc. Automation and Control Engineering</h2>
+  <p class="lead" style="margin-top:18px">Since 2025 I've been studying Automation and Control Engineering at <a href="{L['polimi']}">Politecnico di Milano</a>, after a B.Sc. in Electrical Engineering at Iran University of Science and Technology.</p>
+  <div class="btns" style="margin-top:24px"><a class="btn solid" href="{{P}}about.html">About me {ARROW}</a></div></div>
+ <div class="grid" style="grid-template-columns:minmax(0,1fr)">{''.join(f'<div class="card reveal" data-d="{i*80}"><div class="body"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p></div></div>' for i,(a,b,c) in enumerate([('Course project','Humanoid Robotics','Balance and walking of a Unitree G1 in Python and MuJoCo: ZMP, support polygons and stability.'),('Course project','Dynamics of Electrical Machines and Drives','Speed control of a DC motor drive for tramway traction, modelled and simulated in MATLAB and Simulink.'),('Team project','Artificial Neural Networks and Deep Learning','A deep learning challenge with my team, from experiments to the final report.')]))}</div>
 </div></section>
 
 <section class="sec" id="papers"><div class="w">
