@@ -1,153 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sanaz Motie · Robotics and Control</title>
-  <meta name="description" content="Sanaz Motie, M.Sc. student in Automation and Control Engineering at Politecnico di Milano. Projects in robotics, control, SLAM, embedded systems and robot learning.">
-  <meta property="og:title" content="Sanaz Motie · Robotics and Control">
-  <meta property="og:description" content="Projects, research, teaching and robotics competitions.">
-  <meta property="og:image" content="assets/img/hero-polimi.jpg">
-  <link rel="icon" href="assets/img/avatar.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanaz Motie · Robotics and control</title>
+<meta name="claude:search" content="Multi-page personal portfolio website of a robotics and control engineering student, with pages for research, projects, experience and robotics competitions. Indigo night hero sections with live robot-arm, SLAM and humanoid-walking animations, light lavender content sections with photo cards and galleries.">
+<meta name="description" content="Sanaz Motie, M.Sc. student in Automation and Control Engineering at Politecnico di Milano: robotics, control, SLAM and robot learning.">
+<meta property="og:title" content="Sanaz Motie · Robotics and control"><meta property="og:image" content="assets/img/hero-polimi.jpg">
+<link rel="icon" href="assets/img/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><i class="ti ti-menu-2"></i></button>
+<header class="top"><div class="w">
+ <a class="logo" href="index.html">Sanaz Motie</a>
+ <button class="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <nav class="nav" aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="competitions.html">Competitions</a><a class="cta" href="#contact">Contact</a></nav>
+</div></header>
+<main>
 
-  <aside class="side" id="side">
-    <img class="avatar" src="assets/img/avatar.jpg" alt="Sanaz Motie">
-    <h1 class="side-name">Sanaz Motie</h1>
-    <div class="social">
-      <a href="https://github.com/sanazmotie" aria-label="GitHub"><i class="ti ti-brand-github"></i></a>
-      <a href="https://www.linkedin.com/in/sanaz-motie/" aria-label="LinkedIn"><i class="ti ti-brand-linkedin"></i></a>
-      <a href="mailto:sanaz.motie@mail.polimi.it" aria-label="Email"><i class="ti ti-mail"></i></a>
-    </div>
-    <nav class="nav" aria-label="Sections">
-      <a href="#home"><i class="ti ti-home"></i>Home</a>
-      <a href="#about"><i class="ti ti-user"></i>About</a>
-      <a href="#projects"><i class="ti ti-cpu"></i>Projects</a>
-      <a href="#experience"><i class="ti ti-briefcase"></i>Experience</a>
-      <a href="#publications"><i class="ti ti-file-text"></i>Publications</a>
-      <a href="#awards"><i class="ti ti-trophy"></i>Awards</a>
-      <a href="#competitions"><i class="ti ti-users-group"></i>Competitions</a>
-      <a href="#teaching"><i class="ti ti-school"></i>Teaching</a>
-      <a href="#contact"><i class="ti ti-mail"></i>Contact</a>
-    </nav>
-    <p class="side-foot">Control · robotics · robot learning</p>
-  </aside>
+<section class="hero"><div class="w split">
+ <div>
+  <p style="font:600 16px/1.4 var(--h);color:#d9daf7;margin:0 0 22px">M.Sc. Automation and Control Engineering at <a href="https://www.polimi.it/en" style="color:#fff">Politecnico di Milano</a></p>
+  <h1 style="font-size:clamp(38px,4.8vw,64px)">I build robots that learn, balance and find their way.</h1>
+  <p class="lead">I'm Sanaz Motie. I like building robots end to end: the PCB, the controller, the perception and, lately, the learning. My work covers SLAM and localization, model-based control, hardware-in-the-loop simulation and imitation learning on real robot arms.</p>
+  <div class="btns" style="margin-top:30px"><a class="btn solid" href="projects.html">See my projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="#contact">Get in touch</a></div>
+ </div>
+ <figure class="stage" style="margin:0;justify-self:center;width:auto"><img src="assets/img/hero-polimi.jpg" alt="Sanaz in front of the main building of Politecnico di Milano" style="height:min(80vh,700px);width:auto;max-width:100%;object-fit:contain"></figure>
+</div></section>
 
-  <main>
-    <section id="home" class="hero">
-      <div class="hero-text">
-        <h2>Sanaz Motie</h2>
-        <p class="hero-line">I work on <span class="typed" id="typed">robotics</span></p>
-        <p class="hero-sub">M.Sc. student in Automation and Control Engineering at Politecnico di Milano</p>
-        <div class="hero-cta">
-          <a class="btn" href="#projects">See my projects</a>
-          <a class="btn ghost" href="#contact">Get in touch</a>
-        </div>
-      </div>
-      <figure class="hero-photo">
-        <img src="assets/img/hero-polimi.jpg" alt="Sanaz in front of the main building of Politecnico di Milano">
-      </figure>
-    </section>
+<section class="sec white"><div class="w">
+ <div class="head reveal"><div><p class="sub">Selected work</p><h2>From robot arms to rescue mazes</h2></div><a class="btn" href="projects.html">All projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+ <div class="grid two">
+  <a class="card reveal" href="projects/robot-arm.html" data-d="0"><div class="media"><video src="assets/video/robot-arm.mp4" poster="assets/img/robot-arm.jpg" muted loop playsinline autoplay preload="metadata"></video></div><div class="body"><span class="meta">Nov 2026 · Mosaico Physical AI hackathon</span><h3>Voice-controlled robot arm with imitation learning</h3><p>An SO-101 arm trained with LeRobot ACT to pack a figurine and stack cubes, with a voice agent that checks its own work.</p><span class="more">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  <a class="card reveal" href="projects/field-robotics.html" data-d="80"><div class="media"><img src="assets/img/berlin-bootcamp.jpg" alt="" style="object-position:50% 60%" loading="lazy"></div><div class="body"><span class="meta">Oct 2026 · TU Berlin and ATB</span><h3>Field robotics on an agricultural robot</h3><p>Path planning, path following and obstacle avoidance with ROS 2 on a real farm robot.</p><span class="more">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  <a class="card reveal" href="projects/slam-robot.html" data-d="0"><div class="media"><img src="assets/img/thesis-defense.jpg" alt="" loading="lazy"></div><div class="body"><span class="meta">Sep 2024 · B.Sc. thesis</span><h3>Two-wheeled robot with camera-based SLAM</h3><p>An ESP32 robot that maps unknown spaces in real time, detects AprilTags and moves precisely with a PD controller.</p><span class="more">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+  <a class="card reveal" href="projects/rescue-maze.html" data-d="80"><div class="media"><video src="assets/video/maze-robot.mp4" poster="assets/img/maze-robot-poster.jpg" muted loop playsinline autoplay preload="metadata"></video></div><div class="body"><span class="meta">2017 – 2018 · RoboCup Rescue Maze</span><h3>Autonomous maze-solving rescue robot</h3><p>Explores a maze, finds victims, drops rescue kits and returns home by the shortest path. 1st place at RoboCup Asia-Pacific 2018.</p><span class="more">Read the case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a>
+ </div>
+</div></section>
 
-    <section id="about" class="band">
-      <div class="wrap">
-        <h3 class="title">About</h3>
-        <div class="about-grid">
-          <div id="about-text"></div>
-          <ul class="facts-list" id="facts-list"></ul>
-        </div>
-        <div class="counters" id="counters"></div>
-        <h4 class="sub">Skills</h4>
-        <div class="skills" id="skills"></div>
-      </div>
-    </section>
+<section class="sec dark"><div class="w split">
+ <div class="reveal"><p class="sub">Now</p><h2>Electronics and control for a Shell Eco-marathon car</h2>
+  <p class="lead" style="margin-top:18px">Since September 2025 I'm in the Electronics and Control Department of Team Green Mecc at Politecnico di Milano, working on real-time control and C++ for the team's battery-electric Urban Concept car.</p>
+  <div class="btns" style="margin-top:24px"><a class="btn solid" href="experience.html">My experience <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+ <div class="grid" style="grid-template-columns:minmax(0,1fr)"><div class="card reveal" data-d="0"><div class="body"><h3 style="font-size:clamp(24px,2.6vw,32px);font-weight:800">3rd overall</h3><p>Urban Concept Battery Electric, Shell Eco-marathon Europe 2026</p></div></div><div class="card reveal" data-d="80"><div class="body"><h3 style="font-size:clamp(24px,2.6vw,32px);font-weight:800">2nd</h3><p>Off-Track Innovation Award, Shell Eco-marathon Europe 2026</p></div></div><div class="card reveal" data-d="160"><div class="body"><h3 style="font-size:clamp(24px,2.6vw,32px);font-weight:800">Qatar 2027</h3><p>The only Europe-Africa team qualified for the world final</p></div></div></div>
+</div></section>
 
-    <section id="projects" class="band alt">
-      <div class="wrap">
-        <h3 class="title">Projects</h3>
-        <p class="lead">Things I've designed, built and tested. Code is on GitHub where it's public.</p>
-        <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
-        <div class="projects" id="project-grid"></div>
-      </div>
-    </section>
+<section class="sec" id="papers"><div class="w">
+ <div class="head reveal"><div><p class="sub">Research</p><h2>Publications</h2></div><a class="btn" href="research.html">Research <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+ <ul class="rows"><li class="reveal"><span class="when">2025</span><div>
+ <h3 style="font-size:22px">Bluetooth Low Energy for indoor positioning: challenges, algorithms and datasets</h3>
+ <div class="org" style="color:var(--mute)">M. Ghaemifar, <b style="color:var(--ink)">S. Motie</b>, <a href="https://github.com/itsSMehdiM">S. M. Moosaviun</a>, Y. Nemati, S. Ebadollahi</div>
+ <p><i>Automation in Construction</i>, Elsevier, 2025. A survey of BLE-based indoor positioning: how the technology evolved, the challenges BLE localisation faces, and the algorithms and datasets proposed to solve them.</p>
+ <div class="btns"><a class="btn" href="https://doi.org/10.1016/j.autcon.2025.106316">Read the paper <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></li></ul>
+</div></section>
 
-    <section id="experience" class="band">
-      <div class="wrap">
-        <h3 class="title">Research and experience</h3>
-        <div class="resume">
-          <div>
-            <h4 class="sub">Research</h4><div id="research"></div>
-          </div>
-          <div>
-            <h4 class="sub">Experience</h4><div id="experience-list"></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="sec white"><div class="w">
+ <div class="head reveal"><div><p class="sub">Recognition</p><h2>Awards</h2></div></div>
+ <div class="grid"><div class="card reveal" data-d="0"><div class="body award"><i class="gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></i><div><span class="meta">Dec 2018</span><h3 style="margin:4px 0 4px">1st place</h3><p>RoboCup Asia-Pacific 2018, Rescue Maze League</p></div></div></div><div class="card reveal" data-d="60"><div class="body award"><i class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M8.5 11.5 6 3h4l2 5 2-5h4l-2.5 8.5"/></svg></i><div><span class="meta">Dec 2018</span><h3 style="margin:4px 0 4px">Best team technical challenge</h3><p>RoboCup Asia-Pacific 2018, Rescue Maze League</p></div></div></div><div class="card reveal" data-d="120"><div class="body award"><i class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M8.5 11.5 6 3h4l2 5 2-5h4l-2.5 8.5"/></svg></i><div><span class="meta">Dec 2018</span><h3 style="margin:4px 0 4px">Best hardware solution</h3><p>RoboCup Asia-Pacific 2018, Rescue Maze League</p></div></div></div><div class="card reveal" data-d="0"><div class="body award"><i class="gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></i><div><span class="meta">Apr 2018</span><h3 style="margin:4px 0 4px">2nd place</h3><p>RoboCup Iran Open 2018, Rescue Maze League</p></div></div></div><div class="card reveal" data-d="60"><div class="body award"><i class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M8.5 11.5 6 3h4l2 5 2-5h4l-2.5 8.5"/></svg></i><div><span class="meta">Apr 2018</span><h3 style="margin:4px 0 4px">Best presentation</h3><p>RoboCup Iran Open 2018, Rescue Maze League</p></div></div></div><div class="card reveal" data-d="120"><div class="body award"><i class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></i><div><span class="meta">2020</span><h3 style="margin:4px 0 4px">Top 0.5% in the national university entrance exam</h3><p>Mathematics and physics, of 155,250 candidates</p></div></div></div></div>
+</div></section>
 
-    <section id="publications" class="band alt">
-      <div class="wrap">
-        <h3 class="title">Publications</h3>
-        <div id="publication-list"></div>
-      </div>
-    </section>
+<section class="sec"><div class="w">
+ <div class="head reveal"><div><p class="sub">Teaching</p><h2>Teaching at university and beyond</h2><p class="lead">Course instructor for the Digital Control Lab at Iran University of Science and Technology, plus teaching and lab assistant roles in six courses.</p></div></div>
+ <div class="split" style="align-items:start;grid-template-columns:minmax(0,3fr) minmax(0,2fr)">
+ <div class="reveal">
+  <div class="card" style="margin-bottom:28px"><div class="media" style="aspect-ratio:16/8"><img src="assets/img/digital-lab.jpg" alt="Digital Control Lab class at Iran University of Science and Technology" loading="lazy"></div>
+   <div class="body"><span class="meta">Fall 2024 and Spring 2025 · with Arian Hajizadeh</span><h3>Course instructor, Digital Control Lab</h3>
+   <p>Iran University of Science and Technology. Digital controllers on the Arduino Due, controllers in continuous and discrete time including dead-beat control, and system identification.</p></div></div>
+  <div style="overflow-x:auto"><table class="ct"><thead><tr><th>Course</th><th>Role</th><th>When</th></tr></thead><tbody><tr><td>Linear Control</td><td>Teaching assistant · Dr. Ebadollahi, Dr. Ganjefar</td><td>Spring 2023, Spring 2024</td></tr><tr><td>Linear Algebra</td><td>Teaching assistant · Dr. Ebadollahi</td><td>Fall 2023, Fall 2024</td></tr><tr><td>Electrical Circuits II</td><td>Teaching assistant · Dr. Darestani Farahani</td><td>Spring and Fall 2024</td></tr><tr><td>Instrumentation</td><td>Teaching assistant</td><td>Spring 2024</td></tr><tr><td>Linear Control Lab</td><td>Lab assistant</td><td>2024</td></tr><tr><td>Industrial Control Lab</td><td>Lab assistant</td><td>2024</td></tr></tbody></table></div></div>
+ <div class="reveal" data-d="100"><p class="sub">Outside the university</p>
+  <ul class="rows"><li style="grid-template-columns:1fr;padding:18px 0"><div><h3>Robotics teacher</h3><div class="org" style="color:var(--mute)">Novin Zehn, summer 2024</div></div></li><li style="grid-template-columns:1fr;padding:18px 0"><div><h3>Python bootcamp instructor</h3><div class="org" style="color:var(--mute)">scikit-learn, Matplotlib and SymPy, spring 2024</div></div></li></ul></div>
+</div>
+</div></section>
 
-    <section id="awards" class="band">
-      <div class="wrap">
-        <h3 class="title">Awards</h3>
-        <div class="cards" id="award-list"></div>
-        <h4 class="sub">Certificates</h4>
-        <div class="cards" id="cert-list"></div>
-      </div>
-    </section>
+<section class="sec white"><div class="w">
+ <div class="head reveal"><div><p class="sub">Robotics competitions</p><h2>On the other side of the arena</h2><p class="lead">Since 2021 I've helped run robotics competitions: writing rules, designing scenarios and judging teams. Click a photo to enlarge it.</p></div></div>
+ <div class="grid"><button class="card reveal gal-card" data-d="0" style="text-align:left;border:0;padding:0;cursor:zoom-in;font:inherit"><div class="media" style="aspect-ratio:4/3"><img src="assets/img/fira-2025.jpg" alt="FIRA RoboWorld Cup 2025, Tehran" loading="lazy"></div><div class="body"><span class="meta">Spring 2025</span><h3>Co-chair, technical committee</h3><p><b style="color:var(--ink);font-weight:600">FIRA RoboWorld Cup 2025, Tehran</b><br>Co-led the technical committee of the world cup edition held in Tehran.</p></div></button><button class="card reveal gal-card" data-d="60" style="text-align:left;border:0;padding:0;cursor:zoom-in;font:inherit"><div class="media" style="aspect-ratio:4/3"><img src="assets/img/fira-eurasia.jpg" alt="FIRA Eurasia Open 2024, Van, Turkey" loading="lazy"></div><div class="body"><span class="meta">Nov 2024</span><h3>Organizing committee and HuroCup co-chair</h3><p><b style="color:var(--ink);font-weight:600">FIRA Eurasia Open 2024, Van, Turkey</b><br>Helped organise the open and co-chaired HuroCup, the humanoid robot league.</p></div></button><button class="card reveal gal-card" data-d="120" style="text-align:left;border:0;padding:0;cursor:zoom-in;font:inherit"><div class="media" style="aspect-ratio:4/3"><img src="assets/img/techolympics.jpg" alt="FIRA RoboWorld Cup at Techolympics" loading="lazy"></div><div class="body"><span class="meta">Fall 2024</span><h3>Organization committee</h3><p><b style="color:var(--ink);font-weight:600">FIRA RoboWorld Cup at Techolympics</b><br>Organised the FIRA competitions held at the Techolympics event.</p></div></button><button class="card reveal gal-card" data-d="0" style="text-align:left;border:0;padding:0;cursor:zoom-in;font:inherit"><div class="media" style="aspect-ratio:4/3"><img src="assets/img/ztech-group.jpg" alt="Z-Tech 2024 AI and Robotics Innovation, FIRA RoboWorld Cup, Canada" loading="lazy"></div><div class="body"><span class="meta">May 2024</span><h3>Technical committee</h3><p><b style="color:var(--ink);font-weight:600">Z-Tech 2024 AI and Robotics Innovation, FIRA RoboWorld Cup, Canada</b><br>Evaluated and scored teams and checked the technical quality of the event.</p></div></button><button class="card reveal gal-card" data-d="60" style="text-align:left;border:0;padding:0;cursor:zoom-in;font:inherit"><div class="media" style="aspect-ratio:4/3"><img src="assets/img/fira-2023.jpg" alt="FIRA Cup 2023" loading="lazy"></div><div class="body"><span class="meta">2023</span><h3>Technical committee, Mission Impossible league</h3><p><b style="color:var(--ink);font-weight:600">FIRA Cup 2023</b><br>Set up and judged the Mission Impossible league.</p></div></button><button class="card reveal gal-card" data-d="120" style="text-align:left;border:0;padding:0;cursor:zoom-in;font:inherit"><div class="media" style="aspect-ratio:4/3"><img src="assets/img/iranopen-2024.jpg" alt="RoboCup IranOpen" loading="lazy"></div><div class="body"><span class="meta">2021 – 2024</span><h3>Technical committee, Rescue and In-Situ leagues</h3><p><b style="color:var(--ink);font-weight:600">RoboCup IranOpen</b><br>Rule development, scenario design and performance evaluation in line with RoboCup standards.</p></div></button></div>
+</div></section>
 
-    <section id="competitions" class="band alt">
-      <div class="wrap">
-        <h3 class="title">Robotics competitions</h3>
-        <p class="lead">Since 2021 I've helped run robotics competitions: writing rules, designing scenarios and judging teams.</p>
-        <div class="committees" id="committees"></div>
-      </div>
-    </section>
-
-    <section id="teaching" class="band">
-      <div class="wrap">
-        <h3 class="title">Teaching</h3>
-        <h4 class="sub">Course instructor</h4>
-        <div id="teach-feature"></div>
-        <h4 class="sub">Lab assistant</h4>
-        <ul class="plain-list" id="teach-labs"></ul>
-        <h4 class="sub">Teaching assistant</h4>
-        <ul class="plain-list" id="teach-ta"></ul>
-        <h4 class="sub">Other teaching</h4>
-        <ul class="plain-list" id="teach-other"></ul>
-      </div>
-    </section>
-
-    <section id="contact" class="band alt">
-      <div class="wrap">
-        <h3 class="title">Contact</h3>
-        <p class="lead">I'm happy to talk about robotics, control, research positions and internships.</p>
-        <div class="cards" id="contact-list"></div>
-      </div>
-    </section>
-
-    <footer class="foot">© <span id="year"></span> Sanaz Motie</footer>
-  </main>
-
-  <dialog id="lightbox" aria-label="Photo">
-    <button class="lb-close" aria-label="Close"><i class="ti ti-x"></i></button>
-    <img alt="">
-    <p class="lb-cap"></p>
-  </dialog>
-
-  <script src="assets/js/data.js"></script>
-  <script src="assets/js/main.js"></script>
+</main>
+<footer class="foot" id="contact"><div class="w">
+ <p class="sub">Contact</p>
+ <h2>Happy to talk about robotics, control, research positions and internships.</h2>
+ <a class="mail" href="mailto:sanaz.motie@mail.polimi.it">sanaz.motie@mail.polimi.it</a>
+ <div class="btns"><a class="btn solid" href="https://www.linkedin.com/in/sanaz-motie/" style="background:#fff;color:var(--garnet);border-color:#fff">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn" href="https://github.com/sanazmotie" style="color:#fff;border-color:rgba(255,255,255,.35)">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+ <div class="cols">
+  <div><b>Pages</b><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="competitions.html">Competitions</a></div>
+  <div><b>Featured work</b><a href="projects/robot-arm.html">Voice-controlled robot arm</a><a href="projects/field-robotics.html">Field robotics in Berlin</a><a href="projects/slam-robot.html">Camera-based SLAM robot</a><a href="projects/rescue-maze.html">Rescue maze robot</a></div>
+  <div><b>Profiles</b><a href="https://www.linkedin.com/in/sanaz-motie/">LinkedIn</a><a href="https://github.com/sanazmotie">GitHub</a><a href="mailto:sanaz.motie@mail.polimi.it">Email</a></div>
+  <div><b>Places</b><a href="https://www.polimi.it/en">Politecnico di Milano</a><a href="https://en.wikipedia.org/wiki/Iran_University_of_Science_and_Technology">Iran University of Science and Technology</a><a href="https://doi.org/10.1016/j.autcon.2025.106316">Paper in Automation in Construction</a></div>
+ </div>
+ <small>© <span id="yr">2026</span> Sanaz Motie · Milan, Italy</small>
+</div></footer>
+<dialog class="lb" aria-label="Photo viewer"><button class="x" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script src="js/main.js"></script>
 </body>
 </html>

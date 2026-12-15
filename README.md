@@ -1,15 +1,15 @@
-# sanazmotie.github.io
+# Sanaz Motie – personal website
 
-Personal website of Sanaz Motie: projects, research, teaching and robotics competitions.
+Static multi-page site (HTML, CSS and a little JavaScript) for GitHub Pages. No server or build step needed to host it.
 
-Live at https://sanazmotie.github.io
+Pages: Home, About, Research, Projects (case studies in `projects/`), Experience, Competitions.
 
 ## Editing
 
-All content lives in `assets/js/data.js`. Images go in `assets/img/`, videos in `assets/media/`, PDFs in `assets/files/`.
+- All text lives in `build.py`. Edit it, then run `python3 build.py` to regenerate every page with the same header and footer.
+- Photos: `assets/img/`. Videos: `assets/video/`. PDFs: `assets/files/`.
+- Styles: `css/style.css`. Navigation, page transitions and the two animations (SLAM map, humanoid walking): `js/main.js`.
 
-To preview locally:
+## Preview locally
 
-    python3 -m http.server 8000
-
-then open http://localhost:8000.
+Run `python3 -m http.server` in this folder and open http://localhost:8000.

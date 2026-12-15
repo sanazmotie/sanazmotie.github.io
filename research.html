@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research · Sanaz Motie</title>
+<meta name="claude:search" content="Multi-page personal portfolio website of a robotics and control engineering student, with pages for research, projects, experience and robotics competitions. Indigo night hero sections with live robot-arm, SLAM and humanoid-walking animations, light lavender content sections with photo cards and galleries.">
+<meta name="description" content="Research on SLAM and Bluetooth indoor positioning, and publications.">
+<meta property="og:title" content="Research · Sanaz Motie"><meta property="og:image" content="assets/img/hero-polimi.jpg">
+<link rel="icon" href="assets/img/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div class="w">
+ <a class="logo" href="index.html">Sanaz Motie</a>
+ <button class="menu" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+ <nav class="nav" aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html" aria-current=page>Research</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="competitions.html">Competitions</a><a class="cta" href="#contact">Contact</a></nav>
+</div></header>
+<main>
+
+<section class="hero"><div class="w split">
+ <div><div class="crumbs"><a href="index.html">Home</a><span>/</span><span>Research</span></div>
+  <h1>Robots that know where they are.</h1>
+  <p class="lead">At the Control and Artificial Intelligence Lab at Iran University of Science and Technology I worked on localization: camera-based SLAM for real-time robotics and Bluetooth Low Energy for indoor positioning.</p>
+  <div class="btns" style="margin-top:28px"><a class="btn solid" href="#papers">Publications <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+ <div class="stage"><canvas id="slam" role="img" aria-label="Animation: a robot explores an unknown floor, builds an occupancy map from its sensor and detects AprilTags on the walls"></canvas>
+  <div class="cap"><span><b style="background:#a9a2ff"></b>Mapped walls</span><span><b style="background:rgba(255,255,255,.3)"></b>Free space</span><span><b style="background:#ff9b7a"></b>Robot path and tags</span></div></div>
+</div></section>
+
+<section class="sec white"><div class="w">
+ <div class="head reveal"><div><p class="sub">Feb 2023 – Jul 2025</p><h2>Research assistant, Control and Artificial Intelligence Lab</h2><p class="lead">Iran University of Science and Technology, with Dr. Saeed Ebadollahi.</p></div></div>
+ <div class="grid"><div class="card reveal" data-d="0"><div class="body"><span class="meta">Vision</span><h3>SLAM and computer vision</h3><p>Camera-based SLAM and OpenCV for real-time robotics, which became my B.Sc. thesis robot.</p></div></div><div class="card reveal" data-d="70"><div class="body"><span class="meta">Localization</span><h3>Bluetooth Low Energy</h3><p>Real-time indoor localization with BLE beacons and signal strength.</p></div></div><div class="card reveal" data-d="140"><div class="body"><span class="meta">Survey</span><h3>Published review</h3><p>Co-authored a survey of BLE indoor positioning in Automation in Construction.</p></div></div></div>
+</div></section>
+
+<section class="sec"><div class="w split" style="align-items:start">
+ <div class="reveal"><p class="sub">B.Sc. thesis · 2024</p><h2>Two-wheeled robot with camera-based SLAM</h2>
+  <p class="lead" style="margin-top:16px">An ESP32 robot that maps unknown environments in real time with vision-based SLAM, detects AprilTags, and uses a PD controller for precise motion, with a web interface for remote control.</p>
+  <div class="btns" style="margin-top:24px"><a class="btn solid" href="projects/slam-robot.html">Case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="https://github.com/sanazmotie/Hybrid-Robot-VSLAM-and-AprilTags">Code on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div>
+ <img class="reveal" data-d="100" src="assets/img/thesis-defense.jpg" alt="Thesis defense at Iran University of Science and Technology" style="border-radius:20px;width:100%">
+</div></section>
+
+<section class="sec white" id="papers"><div class="w">
+ <div class="head reveal"><div><p class="sub">Publications</p><h2>Papers</h2></div></div>
+ <ul class="rows"><li class="reveal"><span class="when">2025</span><div>
+ <h3 style="font-size:22px">Bluetooth Low Energy for indoor positioning: challenges, algorithms and datasets</h3>
+ <div class="org" style="color:var(--mute)">M. Ghaemifar, <b style="color:var(--ink)">S. Motie</b>, <a href="https://github.com/itsSMehdiM">S. M. Moosaviun</a>, Y. Nemati, S. Ebadollahi</div>
+ <p><i>Automation in Construction</i>, Elsevier, 2025. A survey of BLE-based indoor positioning: how the technology evolved, the challenges BLE localisation faces, and the algorithms and datasets proposed to solve them.</p>
+ <div class="btns"><a class="btn" href="https://doi.org/10.1016/j.autcon.2025.106316">Read the paper <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div></div></li></ul>
+</div></section>
+
+</main>
+<footer class="foot" id="contact"><div class="w">
+ <p class="sub">Contact</p>
+ <h2>Happy to talk about robotics, control, research positions and internships.</h2>
+ <a class="mail" href="mailto:sanaz.motie@mail.polimi.it">sanaz.motie@mail.polimi.it</a>
+ <div class="btns"><a class="btn solid" href="https://www.linkedin.com/in/sanaz-motie/" style="background:#fff;color:var(--garnet);border-color:#fff">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="btn" href="https://github.com/sanazmotie" style="color:#fff;border-color:rgba(255,255,255,.35)">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+ <div class="cols">
+  <div><b>Pages</b><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="experience.html">Experience</a><a href="competitions.html">Competitions</a></div>
+  <div><b>Featured work</b><a href="projects/robot-arm.html">Voice-controlled robot arm</a><a href="projects/field-robotics.html">Field robotics in Berlin</a><a href="projects/slam-robot.html">Camera-based SLAM robot</a><a href="projects/rescue-maze.html">Rescue maze robot</a></div>
+  <div><b>Profiles</b><a href="https://www.linkedin.com/in/sanaz-motie/">LinkedIn</a><a href="https://github.com/sanazmotie">GitHub</a><a href="mailto:sanaz.motie@mail.polimi.it">Email</a></div>
+  <div><b>Places</b><a href="https://www.polimi.it/en">Politecnico di Milano</a><a href="https://en.wikipedia.org/wiki/Iran_University_of_Science_and_Technology">Iran University of Science and Technology</a><a href="https://doi.org/10.1016/j.autcon.2025.106316">Paper in Automation in Construction</a></div>
+ </div>
+ <small>© <span id="yr">2026</span> Sanaz Motie · Milan, Italy</small>
+</div></footer>
+<dialog class="lb" aria-label="Photo viewer"><button class="x" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script src="js/main.js"></script>
+</body>
+</html>
