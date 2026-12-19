@@ -9,6 +9,7 @@ L = {
   'github': 'https://github.com/sanazmotie',
   'paper': 'https://doi.org/10.1016/j.autcon.2025.106316',
   'mehdi': 'https://github.com/itsSMehdiM',
+  'galaxy': 'https://github.com/sanazmotie/galaxy-morphology-classification',
   'polimi': 'https://www.polimi.it/en',
   'iust': 'https://en.wikipedia.org/wiki/Iran_University_of_Science_and_Technology',
 }
@@ -64,7 +65,7 @@ def footer(p):
  <div class="btns"><a class="btn solid" href="{L['linkedin']}" style="background:#fff;color:var(--garnet);border-color:#fff">LinkedIn {EXT}</a><a class="btn" href="{L['github']}" style="color:#fff;border-color:rgba(255,255,255,.35)">GitHub {EXT}</a></div>
  <div class="cols">
   <div><b>Pages</b>{''.join(f'<a href="{p}{h}">{t}</a>' for h,t in NAV)}</div>
-  <div><b>Featured work</b><a href="{p}projects/robot-arm.html">Voice-controlled robot arm</a><a href="{p}projects/field-robotics.html">Field robotics in Berlin</a><a href="{p}projects/slam-robot.html">Camera-based SLAM robot</a><a href="{p}projects/rescue-maze.html">Rescue maze robot</a></div>
+  <div><b>Featured work</b><a href="{p}projects/galaxy-classification.html">Galaxy classification</a><a href="{p}projects/robot-arm.html">Voice-controlled robot arm</a><a href="{p}projects/field-robotics.html">Field robotics in Berlin</a><a href="{p}projects/slam-robot.html">Camera-based SLAM robot</a><a href="{p}projects/rescue-maze.html">Rescue maze robot</a></div>
   <div><b>Profiles</b><a href="{L['linkedin']}">LinkedIn</a><a href="{L['github']}">GitHub</a><a href="mailto:{L['email']}">Email</a></div>
   <div><b>Places</b><a href="{L['polimi']}">Politecnico di Milano</a><a href="{L['iust']}">Iran University of Science and Technology</a><a href="{L['paper']}">Paper in Automation in Construction</a></div>
  </div>
@@ -143,7 +144,7 @@ home = f'''
  <div class="reveal"><p class="sub">Now</p><h2>M.Sc. Automation and Control Engineering</h2>
   <p class="lead" style="margin-top:18px">Since 2025 I've been studying Automation and Control Engineering at <a href="{L['polimi']}">Politecnico di Milano</a>, after a B.Sc. in Electrical Engineering at Iran University of Science and Technology.</p>
   <div class="btns" style="margin-top:24px"><a class="btn solid" href="{{P}}about.html">About me {ARROW}</a></div></div>
- <div class="grid" style="grid-template-columns:minmax(0,1fr)">{''.join(f'<div class="card reveal" data-d="{i*80}"><div class="body"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p></div></div>' for i,(a,b,c) in enumerate([('Course project','Humanoid Robotics','Balance and walking of a Unitree G1 in Python and MuJoCo: ZMP, support polygons and stability.'),('Course project','Dynamics of Electrical Machines and Drives','Speed control of a DC motor drive for tramway traction, modelled and simulated in MATLAB and Simulink.'),('Team project','Artificial Neural Networks and Deep Learning','A deep learning challenge with my team, from experiments to the final report.')]))}</div>
+ <div class="grid" style="grid-template-columns:minmax(0,1fr)">{''.join((f'<a class="card reveal" href="{{P}}projects/galaxy-classification.html" data-d="{i*80}"><div class="body"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p><span class="more">Read the case study {ARROW}</span></div></a>' if 'Neural' in b else f'<div class="card reveal" data-d="{i*80}"><div class="body"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p></div></div>') for i,(a,b,c) in enumerate([('Course project','Humanoid Robotics','Balance and walking of a Unitree G1 in Python and MuJoCo: ZMP, support polygons and stability.'),('Course project','Dynamics of Electrical Machines and Drives','Speed control of a DC motor drive for tramway traction, modelled and simulated in MATLAB and Simulink.'),('Team project','Artificial Neural Networks and Deep Learning','Galaxy morphology classification for the course’s Kaggle challenge, with a weighted F1 of 0.881.')]))}</div>
 </div></section>
 
 <section class="sec" id="papers"><div class="w">
@@ -238,6 +239,7 @@ page('research.html','Research · Sanaz Motie','Research on SLAM and Bluetooth i
 
 # ---------------- Projects ----------------
 P = [
+ ('projects/galaxy-classification.html','galaxy-cover.jpg','Dec 2026 · Politecnico di Milano','Galaxy morphology classification with deep learning','Team Kaggle challenge for the AN2DL course: noisy-student ConvNeXt and CAFormer ensemble, weighted F1 0.881.','ml',None),
  ('projects/robot-arm.html','robot-arm.jpg','Nov 2026 · Mosaico hackathon','Voice-controlled robot arm with imitation learning','SO-101 arm trained with LeRobot ACT, with a voice agent that checks its own work.','robotics ml','robot-arm.mp4'),
  ('projects/field-robotics.html','berlin-bootcamp.jpg','Oct 2026 · TU Berlin and ATB','Field robotics on an agricultural robot','Path planning, path following and obstacle avoidance with ROS 2 on a real robot.','robotics',None),
  ('projects/slam-robot.html','thesis-defense.jpg','Sep 2024 · B.Sc. thesis','Two-wheeled robot with camera-based SLAM','ESP32 robot with vision SLAM, AprilTags and PD control.','robotics embedded',None),
@@ -270,7 +272,7 @@ projects = f'''
 <section class="hero"><div class="w split">
  <div><div class="crumbs"><a href="{{P}}index.html">Home</a><span>/</span><span>Projects</span></div>
   <h1>Things I've designed, built and tested.</h1>
-  <p class="lead">Fifteen projects across robotics, control, embedded systems and machine learning. The first four have full case studies, and the code is on GitHub where it's public.</p></div>
+  <p class="lead">Sixteen projects across robotics, control, embedded systems and machine learning. The first five have full case studies, and the code is on GitHub where it's public.</p></div>
  <div class="stage"><canvas id="zmp" role="img" aria-label="Animation: a humanoid's footsteps seen from above, with the centre of mass swaying and the zero moment point staying inside the support polygon"></canvas>
   <div class="cap"><span><b style="background:#ff9b7a"></b>Centre of mass</span><span><b style="background:#fff"></b>ZMP</span><span><b style="background:#a9a2ff"></b>Support polygon</span></div></div>
 </div></section>
@@ -337,6 +339,26 @@ case('projects/rescue-maze.html','Rescue maze robot','An autonomous rescue robot
  video('maze-robot.mp4','maze-robot-poster.jpg','Exploring, rescuing, returning home','Demo') +
  why('The robot','Hardware, software and mechanics, all our own',['We designed the electronics in Altium, the mechanics in SolidWorks, and wrote the software in C and C#. An OpenMV camera reads the visual victims (letters on the walls) and heat sensors find the heated ones. The robot keeps a map of visited squares so that, once it has explored, it can return to the start by the shortest path.'],'C,C#,MPLAB,Altium,SolidWorks,OpenMV') +
  steps('Results','Five awards in one year',[('Dec 2018','1st place','RoboCup Asia-Pacific 2018, Rescue Maze League'),('Dec 2018','Best team technical challenge','RoboCup Asia-Pacific 2018'),('Dec 2018','Best hardware solution','RoboCup Asia-Pacific 2018'),('Apr 2018','2nd place and best presentation','RoboCup Iran Open 2018, Rescue Maze League')]),
+ ('projects/galaxy-classification.html','Galaxy classification'))
+
+
+case('projects/galaxy-classification.html','Galaxy classification','Classifying galaxies with deep learning',
+ 'A team project for Artificial Neural Networks and Deep Learning at Politecnico di Milano, built for the course’s Kaggle challenge: sort 256×256 galaxy images into 10 morphological classes, scored with weighted F1.',
+ [('Course','Artificial Neural Networks and Deep Learning, 2026–27'),('Result','Weighted F1 0.881 on the Kaggle leaderboard'),('Stack','PyTorch, timm, scikit-learn'),('Code',f'<a href="{L["galaxy"]}" style="color:#fff">GitHub</a>')],
+ why('Why it was hard','The test images did not look like the training images',['The 10 classes range from smooth and spiral to barred, edge-on, merging and disturbed galaxies, with pasta names such as Fusilli stretti, Riccioli and Spaghetti. On top of that, the data fought back in three ways.'],'PyTorch,timm,ConvNeXt,CAFormer,Noisy Student,Pseudo-labelling,TTA') +
+ f"""<section class="sec"><div class="w"><div class="grid">{''.join(f'<div class="card reveal" data-d="{i*70}"><div class="body"><span class="meta">{a}</span><h3>{b}</h3><p>{c}</p></div></div>' for i,(a,b,c) in enumerate([('Challenge 1','Distribution shift','Many test images are blurred or downscaled, darker, or carry colour casts, coloured bars, patches and blanked regions.'),('Challenge 2','Noisy data','Unrelated images, near-duplicates, and corrupted copies whose labels are systematically swapped between similar classes.'),('Challenge 3','Few labels','About 4,000 labelled training images against almost 15,000 unlabelled test images, with imbalanced classes.')]))}</div></div></section>""" +
+ f"""<section class="sec white"><div class="w"><div class="head reveal"><div><p class="sub">How we got to the final model</p><h2>Eight steps from raw data to the final ensemble</h2></div></div>
+<div class="grid two">{''.join(f'<div class="card reveal" data-d="{i%2*70}"><div class="body"><span class="meta">Step {i+1}</span><h3>{a}</h3><p>{b}</p></div></div>' for i,(a,b) in enumerate([
+ ('Audit and clean the data','Found off-task images by retrieval on pretrained features, near-duplicates by perceptual hashing, and corrected the systematically swapped labels instead of deleting the images.'),
+ ('Build a validation we can trust','Grouped, stratified 5-fold cross-validation keeps near-duplicates in the same fold, scored on a clean subset. Gains smaller than run-to-run noise do not count.'),
+ ('Measure the shift and simulate it','Compared sharpness, noise, colour and stripe statistics between train and test, confirmed the gap with adversarial validation, and turned each distortion into a training augmentation.'),
+ ('Transfer learning','Fine-tuned ImageNet backbones from timm, from EfficientNet-B0 to ConvNeXt, CAFormer and SwinV2, with AdamW, cosine decay, label smoothing, EMA, MixUp/CutMix and drop path.'),
+ ('Pseudo-labelling','A teacher model labels the unlabelled test images and a student trains on both, with class-proportional selection so rare classes are not left out.'),
+ ('Noisy Student with soft labels','Every test image keeps the teacher’s full probability vector as a soft target. The student trains under strong noise, and the best student teaches the next round.'),
+ ('Test-time augmentation','Each test image is predicted in several views (flips, rotations, a zoom) and the probabilities averaged. The views were chosen on out-of-fold predictions, not the leaderboard.'),
+ ('Ensemble by diversity','A CAFormer was weaker alone than ConvNeXt but made different mistakes, so the final model averages a ConvNeXt-Base and a CAFormer-S36 noisy student.')]))}</div></div></section>""" +
+ f"""<section class="sec dark"><div class="w"><div class="head reveal"><div><p class="sub">Results</p><h2>Weighted F1 of 0.881 on the leaderboard</h2><p class="lead">Most classes reach an F1 of 0.9 or more. The hardest is Spaghetti, the disturbed galaxies (F1 0.62), which look like loose spirals or smooth galaxies. Tight and loose spirals are also confused with each other.</p></div></div>
+<div class="grid">{''.join(f'<div class="card reveal" data-d="{i*70}"><div class="body"><h3 style="font-size:clamp(30px,3.4vw,40px);font-weight:800">{a}</h3><p>{b}</p></div></div>' for i,(a,b) in enumerate([('0.881','Weighted F1 on the Kaggle public leaderboard'),('0.884 ± 0.007','5-fold out-of-fold weighted F1 on the clean training subset'),('10 classes','From 256×256 RGB images, with about 4,000 labels and 15,000 unlabelled test images')]))}</div></div></section>""",
  ('projects/robot-arm.html','Voice-controlled robot arm'))
 
 # ---------------- Experience ----------------
