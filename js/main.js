@@ -21,9 +21,36 @@ if (!hasVT && !reduce) document.addEventListener('click', e => {
 });
 addEventListener('pageshow', () => document.body.classList.remove('leaving'));
 
-/* scroll reveals */
-const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {rootMargin:'0px 0px -8% 0px'});
-document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (el.dataset.d || 0) + 'ms'; io.observe(el); });
+/* 6: reading progress bar */
+const prog = document.createElement('div'); prog.className = 'progress'; document.body.appendChild(prog);
+const onProg = () => { const h = document.documentElement.scrollHeight - innerHeight; prog.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; };
+addEventListener('scroll', onProg, {passive:true}); addEventListener('resize', onProg); onProg();
+
+/* 1: reveals that replay every time they enter the screen, scrolling down or up.
+   Cards in two-column grids slide in from the left and right; full-width pictures zoom in. */
+document.querySelectorAll('.grid.two').forEach(g => [...g.children].forEach((c, i) => { if (c.classList.contains('reveal')) c.classList.add(i % 2 ? 'from-right' : 'from-left'); }));
+document.querySelectorAll('.gal button.full.reveal, .gal button.wide.reveal').forEach(b => b.classList.add('zoom'));
+const io = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('in', x.isIntersecting)), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => { el.style.transitionDelay = (el.dataset.d || 0) + 'ms'; io.observe(el); });
+
+/* 2: page headline appears word by word */
+const h1 = document.querySelector('.hero h1');
+if (h1 && !reduce) {
+  h1.innerHTML = h1.textContent.trim().split(/\s+/).map((w, i) => `<span class="wd" style="transition-delay:${150 + i*80}ms">${w}</span>`).join(' ');
+  requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add('in')));
+}
+
+/* 5: cards tilt toward the pointer (mouse and pen only) */
+if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll('a.card, button.gal-card').forEach(c => {
+  c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.classList.add('tilting'); c.style.transform = `perspective(900px) rotateX(${-y*9}deg) rotateY(${x*11}deg) translateY(-6px)`; });
+  c.addEventListener('pointerleave', () => { c.classList.remove('tilting'); c.style.transform = ''; });
+});
+
+/* 7: soft light that follows the pointer on dark bands */
+document.querySelectorAll('.sec.dark, .foot').forEach(s => { s.classList.add('spot');
+  s.addEventListener('pointermove', e => { const r = s.getBoundingClientRect(); s.style.setProperty('--mx', (e.clientX - r.left) + 'px'); s.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+  s.addEventListener('pointerleave', () => s.style.setProperty('--mx', '-999px')); });
 
 /* lightbox */
 const lb = document.querySelector('dialog.lb');
@@ -43,7 +70,7 @@ if (fb) fb.addEventListener('click', e => {
   const f = b.dataset.f;
   document.querySelectorAll('[data-cat]').forEach(c => {
     const show = f === 'all' || c.dataset.cat.split(' ').includes(f);
-    c.hidden = !show; if (show) { c.classList.remove('in'); requestAnimationFrame(() => c.classList.add('in')); }
+    c.hidden = !show; if (show) { c.classList.remove('in'); requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('in'))); }
   });
 });
 
@@ -120,6 +147,28 @@ if (zm) {
     c.fillStyle = '#fff'; c.beginPath(); c.arc(X(zx), Y(zy), 5, 0, 7); c.fill(); c.strokeStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.arc(X(zx), Y(zy), 10 + (t*12 % 8), 0, 7); c.stroke();
     c.fillStyle = 'rgba(255,255,255,.8)'; c.font = '600 13px Sora, sans-serif'; c.fillText(ph < 1-dsr ? 'Single support: ZMP rolls heel to toe' : 'Double support: ZMP shifts to the next foot', 16, 26);
   });
+}
+
+/* 8: a slowly drifting network of nodes behind the home headline; nodes reach toward the pointer */
+const net = document.getElementById('net');
+if (net) {
+  const c = net.getContext('2d'); let W = 0, H = 0, pts = [], mouse = {x:-1e4, y:-1e4}, vis = true, raf = 0;
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2), r = net.getBoundingClientRect(); W = r.width; H = r.height; net.width = W*d; net.height = H*d; c.setTransform(d,0,0,d,0,0);
+    const n = Math.min(110, Math.round(W*H/14000)); pts = Array.from({length:n}, () => ({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35})); if (reduce) draw(); };
+  const host = net.parentElement;
+  host.addEventListener('pointermove', e => { const r = net.getBoundingClientRect(); mouse = {x:e.clientX - r.left, y:e.clientY - r.top}; });
+  host.addEventListener('pointerleave', () => mouse = {x:-1e4, y:-1e4});
+  function draw() {
+    c.clearRect(0,0,W,H);
+    for (const p of pts) { if (!reduce) { p.x += p.vx; p.y += p.vy; } if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1; }
+    for (let i = 0; i < pts.length; i++) { const a = pts[i];
+      for (let j = i+1; j < pts.length; j++) { const b = pts[j], d = Math.hypot(a.x-b.x, a.y-b.y); if (d < 130) { c.strokeStyle = `rgba(169,162,255,${.2*(1-d/130)})`; c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y); c.stroke(); } }
+      const dm = Math.hypot(a.x-mouse.x, a.y-mouse.y); if (dm < 190) { c.strokeStyle = `rgba(255,155,122,${.5*(1-dm/190)})`; c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(mouse.x,mouse.y); c.stroke(); }
+      c.fillStyle = 'rgba(200,196,255,.7)'; c.beginPath(); c.arc(a.x, a.y, 1.8, 0, 7); c.fill(); }
+  }
+  const loop = () => { cancelAnimationFrame(raf); const f = () => { if (!vis) return; draw(); raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); };
+  new ResizeObserver(size).observe(net);
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis && !reduce) loop(); }).observe(net);
 }
 
 const y = document.getElementById('yr'); if (y) y.textContent = new Date().getFullYear();

@@ -120,7 +120,7 @@ TEACH = f'''<div class="split" style="align-items:start;grid-template-columns:mi
 
 # ---------------- Home ----------------
 home = f'''
-<section class="hero"><div class="w split">
+<section class="hero"><canvas id="net" aria-hidden="true"></canvas><div class="w split">
  <div>
   <p style="font:600 16px/1.4 var(--h);color:#d9daf7;margin:0 0 22px">M.Sc. Automation and Control Engineering at <a href="{L['polimi']}" style="color:#fff">Politecnico di Milano</a></p>
   <h1 style="font-size:clamp(38px,4.8vw,64px)">I build robots that learn, balance and find their way.</h1>

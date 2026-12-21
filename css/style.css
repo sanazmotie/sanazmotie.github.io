@@ -85,8 +85,27 @@ p{margin:0 0 1em}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .hero .w>*{animation:rise .9s var(--ease) both}
 .hero .w>*:nth-child(2){animation-delay:.12s}
-.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+.sec,.foot{overflow-x:clip}
+/* 1: reveal every time an element enters, in both scroll directions */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
+.reveal.from-left{transform:translateX(-60px)}
+.reveal.from-right{transform:translateX(60px)}
+.reveal.zoom{transform:scale(.9);filter:blur(6px)}
+.reveal.in{opacity:1;transform:none;filter:none}
+/* 2: headline word by word */
+.hero h1 .wd{display:inline-block;opacity:0;transform:translateY(.6em) rotate(4deg);filter:blur(8px);transition:opacity .6s var(--ease),transform .6s var(--ease),filter .6s var(--ease)}
+.hero h1.in .wd{opacity:1;transform:none;filter:none}
+.hero .w>h1,.hero .w>div>h1{animation:none}
+/* 5: cards tilt toward the pointer */
+.tilting{transition:transform .15s ease-out!important}
+/* 6: reading progress */
+.progress{position:fixed;inset:0 0 auto;height:3px;z-index:60;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#7b6cff,#ff9b7a);pointer-events:none}
+/* 7: spotlight that follows the pointer on dark bands */
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(460px circle at var(--mx,-999px) var(--my,-999px),rgba(123,108,255,.22),transparent 60%)}
+.spot>.w{position:relative;z-index:1}
+/* 8: node network behind the home hero */
+#net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 ::view-transition-old(root){animation:.28s ease both vtout}
 ::view-transition-new(root){animation:.45s var(--ease) both vtin}
 @keyframes vtout{to{opacity:0;transform:translateY(-10px)}}
@@ -155,7 +174,7 @@ dialog.lb[open]{animation:rise .35s var(--ease)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;transform:none}
+  .reveal,.hero h1 .wd{opacity:1;transform:none;filter:none}
   @view-transition{navigation:none}
 }
 
