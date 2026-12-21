@@ -27,8 +27,7 @@ const onProg = () => { const h = document.documentElement.scrollHeight - innerHe
 addEventListener('scroll', onProg, {passive:true}); addEventListener('resize', onProg); onProg();
 
 /* 1: reveals that replay every time they enter the screen, scrolling down or up.
-   Cards in two-column grids slide in from the left and right; full-width pictures zoom in. */
-document.querySelectorAll('.grid.two').forEach(g => [...g.children].forEach((c, i) => { if (c.classList.contains('reveal')) c.classList.add(i % 2 ? 'from-right' : 'from-left'); }));
+   Cards rise into place one after another; full-width pictures zoom in. */
 document.querySelectorAll('.gal button.full.reveal, .gal button.wide.reveal').forEach(b => b.classList.add('zoom'));
 const io = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('in', x.isIntersecting)), {threshold:.12});
 document.querySelectorAll('.reveal').forEach(el => { el.style.transitionDelay = (el.dataset.d || 0) + 'ms'; io.observe(el); });

@@ -88,8 +88,6 @@ p{margin:0 0 1em}
 .sec,.foot{overflow-x:clip}
 /* 1: reveal every time an element enters, in both scroll directions */
 .reveal{opacity:0;transform:translateY(40px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease)}
-.reveal.from-left{transform:translateX(-60px)}
-.reveal.from-right{transform:translateX(60px)}
 .reveal.zoom{transform:scale(.9);filter:blur(6px)}
 .reveal.in{opacity:1;transform:none;filter:none}
 /* 2: headline word by word */
