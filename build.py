@@ -133,9 +133,9 @@ home = f'''
 <section class="sec white"><div class="w">
  <div class="head reveal"><div><p class="sub">Selected work</p><h2>From robot arms to rescue mazes</h2></div><a class="btn" href="{{P}}projects.html">All projects {ARROW}</a></div>
  <div class="grid two">
-  {card('{P}projects/robot-arm.html','robot-arm.jpg','Nov 2026 · Mosaico Physical AI hackathon','Voice-controlled robot arm with imitation learning','An SO-101 arm trained with LeRobot ACT to pack a figurine and stack cubes, with a voice agent that checks its own work.',video='robot-arm.mp4')}
-  {card('{P}projects/field-robotics.html','berlin-bootcamp.jpg','Oct 2026 · TU Berlin and ATB','Field robotics on an agricultural robot','Path planning, path following and obstacle avoidance with ROS 2 on a real farm robot.',d=80,pos='50% 60%')}
   {card('{P}projects/tetris-robot.html','tetris-robot.jpg','Dec 2026 · Politecnico di Milano','Vision-guided Tetris robot','An Estun robot arm finds six figures with a HIKRobot vision system and puts each one in its matching seat, with a 0.34 mm calibration error.',video='tetris-robot.mp4')}
+  {card('{P}projects/field-robotics.html','berlin-bootcamp.jpg','Oct 2026 · TU Berlin and ATB','Field robotics on an agricultural robot','Path planning, path following and obstacle avoidance with ROS 2 on a real farm robot.',d=80,pos='50% 60%')}
+  {card('{P}projects/robot-arm.html','robot-arm.jpg','Nov 2026 · Mosaico Physical AI hackathon','Voice-controlled robot arm with imitation learning','An SO-101 arm trained with LeRobot ACT to pack a figurine and stack cubes, with a voice agent that checks its own work.',video='robot-arm.mp4')}
   {card('{P}projects/rescue-maze.html','maze-robot-poster.jpg','2017 – 2018 · RoboCup Rescue Maze','Autonomous maze-solving rescue robot','Explores a maze, finds victims, drops rescue kits and returns home by the shortest path. 1st place at RoboCup Asia-Pacific 2018.',d=80,video='maze-robot.mp4')}
  </div>
 </div></section>
